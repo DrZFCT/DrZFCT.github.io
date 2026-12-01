@@ -34,7 +34,7 @@ A set is geodesically convex if for all
 
 A function $f:\cM\to\RR$ is called $\alpha$-geodesic convex if 
 
-first-order condition
+Equivalently, we have the first-order condition
 
 $$
 f(y)\geq f(x)+\left\langle \nabla f(x),\log_x(y)\right\rangle_x+\frac{\alpha}{2}\mathrm{d}^2(y,x)\quad\forall x,y\in\cM
@@ -116,9 +116,11 @@ $$
 
 where $\nabla$ on the right-hand side denotes the usual Euclidean gradient.
 
-second-order rule
+The Hessian evaluated on tangent vectors $\Phi,\Psi$ is given by
 
 $$\text{Hess}_{W_2} \mathcal{F}(\mu)[\Phi, \Psi] =  \left\langle \Phi, \nabla^2 \left( \frac{\delta \mathcal{F}}{\delta \mu} \right) \Psi \right\rangle_\mu + \iint\frac{\delta^2 \mathcal{F}}{\delta \mu(x) \delta \mu(y)} \nabla \cdot (\mu \Phi)(x) \nabla \cdot (\mu \Psi)(y) \mathrm{d}x \mathrm{d}y$$
+
+
 
 ### Example: Wasserstein gradient of the squared Wasserstein distance
 
@@ -249,3 +251,11 @@ $$
 $$
 T_\mu \cM_{+}(\RR^d):=\overline{\{(\psi,\nabla\psi)|\psi:\RR^d\to\RR \text{ compactly supported, smooth}\}}^{L^2(\mu)}.
 $$
+
+The key point is that the pair $(\alpha,v)$ is not uniquely determined by the evolution of measures, and minimizing its norm amounts to projecting onto the orthogonal complement of all pairs that produce zero evolution. This orthogonal complement is precisely the closure of
+
+$$
+\{(\psi,\nabla\psi):\psi\in C_c^\infty(\mathbb R^d)\}.
+$$
+
+There are two ways to understand this: through a Lagrange multiplier argument, which explains why the same function $\psi$ appears in both components, and through Hilbert space orthogonal projection, which gives a rigorous proof even for singular measures.

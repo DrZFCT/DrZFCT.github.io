@@ -6,6 +6,7 @@
      
     <head>
         <meta charset="utf-8">
+        <meta name="color-scheme" content="light dark">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>Wasserstein Gradient Flows: Applications</title>
         <meta name="viewport" content="width=device-width">
@@ -61,7 +62,71 @@
 \[\tag{1}
 \partial_t\mu_t={\rm div}(\mu_t\nabla\log \frac{\mu_t}{\pi})\]
 
+<p>Suppose $V:\RR^d\to\RR$ is $\alpha$-convex on $\RR^d$. Then the corresponding potential energy functional $\cV$ defined by $\cV(\mu):=\int V\mathrm{d}\mu$ is $\alpha$-geodesically convex on $\cP_{2,\rm{ac}}(\RR^d)$.</p>
+
+<p>The entropy functional $\cH(\mu):=\int \mu\log \mu$ is geodesically convex on $\cP_{2,\rm{ac}}(\RR^d)$.</p>
+
+<h3 id="gaussian-vi">Gaussian VI</h3>
+
+<p>Going beyond the Laplace approximation, we can ask for the optimal Gaussian approximation, which is formulated as the VI problem</p>
+
+\[q_*=\arg\min_{q\in{\rm BW}(\RR^d)} \KL(q\|\pi)\]
+
+<p>For the KL ddivergence \(\cF=\KL(\cdot\|\pi)\),</p>
+
+<p>Therefore, the BW gradient flow of the functional \(\KL(\cdot\|\pi)\), where $\pi\propto \exp(-V)$, is the curve $(q_t=\cN(m_t,\Sigma_t))_{t\geq 0}$, where</p>
+
+\[\begin{align*}
+  &amp;\dot{m}_t=-\EE \nabla V(X_t)\\
+  &amp;\dot{\Sigma}_t=2I-\EE \nabla^2 V(X_t)\Sigma_t-\Sigma_t\EE \nabla^2V(X_t)
+\end{align*}\]
+
+<p>and $X_t\sim q_t$.</p>
+
+<h3 id="mean-field-vi">Mean-Field VI</h3>
+
+<p>Another important variational family is the class $\cQ=\cP_{2,{\rm ac}}(\RR)^{\otimes d}$ of product measures over $\RR^d$, in which case the problem is known as mean-field VI:</p>
+
+\[q_*=\arg\min_{q\in\cP_{2,{\rm ac}}(\RR)^{\otimes d}} \KL(q\|\pi).\]
+
+<p>In this section, we describe an approach based on finite-dimensional parameterization. 
+The idea is to parameterize an element $q\in \cP_{2,{\rm ac}}(\RR)^{\otimes d}$ via the Brenier map $T_{\rho\to q}$ from the standard Gaussian measure $\rho$.
+Since both $\rho$ and $q$ are product measures, the transport map is separable, i.e., it is of the form $T_{\rho\to q}(x)=(T_1(x_1),\dots,T_d(x_d))$ for some univariate (and increasing) maps $T_i:\RR\to\RR$.</p>
+
+<p>However, the class of such mapsis still infinite-dimensional and needs to be further restricted for implementation.
+To do so, we take a finite family $\cT:={T_1,\dots,T_N}$ of optimal transport maps called the <em>dictionary</em>, and take as our eventual family of map the set $\operatorname{cone}(\cT)$ of all conic combinations of elements of $\cT$:</p>
+
+\[\operatorname{cone}(\cT)=\left\{\sum_{i=1}^N \lambda_iT_i \bigg\vert \lambda\in \RR_+^N \right\}.\]
+
+<p>This set is now finite-dimensional, and in fact is parameterized by the positive orthant $\RR_+^N$.
+Therefore, we can now optimize the functional \(\lambda\mapsto \KL(\rho^\lambda\| \pi)\) over $\RR_+^N$.
+Note that we have replaced our original variational family $\cP_{2,\rm{ac}}(\RR)^{\otimes d}$ with the smaller set \(\operatorname{cone}(\cT)_\sharp\rho\), but the hope is that for an appropriate choice of $\cT$, the family \(\operatorname{cone}(\cT)_\sharp\rho\) is expressive enough to approximately capture all of $\cP_{2,\rm{ac}}(\RR)^{\otimes d}$.</p>
+
+<p>The key observation is that the map \((\RR_+^N,\|\cdot\|_Q)\to (\operatorname{cone}(\cT)_\sharp\rho,W_2)\): $\lambda\mapsto\rho^\lambda$ is an isometry, where $|x|_Q^2:=\left\langle x,Qx\right\rangle$ and $Q$ is the $N\times N$ matrix with entries</p>
+
+\[Q_{ij}:=\left\langle T_i,T_j\right\rangle_\rho.\]
+
+<p>Denote $T^\lambda:=\sum_{i=1}^N \lambda_iT_i$ and \(\rho^\lambda:=(T^\lambda)_\sharp\rho.\)
+The Wasserstein gradient flow of $\KL(\cdot|\pi)$ restricted to \(\operatorname{cone}(\cT)_\sharp\rho\) is given by $(\rho^{\lambda(t)})_{t\geq 0}$, where</p>
+
+\[\dot{\lambda}_T=\]
+
+<h3 id="stein-variational-gradient-descent">Stein Variational Gradient Descent</h3>
+
+<p>We now ask whether we can minimize the KL divergence over the family of empirical measures.</p>
+
+<p>Instead of doing the steepest descent in $L^2(\mu)$, we do the steepest descent with respect to a RKHS.</p>
+
 <h1 id="sampling">Sampling</h1>
+
+<p>We already know that the Wasserstein gradient flow of $\mathrm{KL}(\mu|\pi)$, where $\pi\propto e^{-V}$, is</p>
+
+\[\partial_t\mu_t
+=\nabla\cdot(\mu_t\nabla V)+\Delta\mu_t.\]
+
+<p>The important observation is that this equation has a stochastic implementation:</p>
+
+\[dX_t=-\nabla V(X_t)\,dt+\sqrt2\,dB_t.\]
 
 <p>Our theory proves that the Fokker-Planck equation (which governs the marginal law of the stochastic Langevin diffusion) is exactly the Wasserstein gradient flow of the KL divergence.</p>
 
@@ -72,19 +137,186 @@
 
 <p>which is the Fokker-Planck equation</p>
 
+<h1 id="interacting-particle-systems">Interacting Particle Systems</h1>
+
+<p>If there is an interaction energy.</p>
+
+<p>More generally,</p>
+
+<h3 id="mean-field-vi-1">Mean Field VI</h3>
+
+<p>One can show that for a functional $\cF$, the component of the Wasserstein gradient $\nabla\mkern-10mu\nabla\cF(\mu)$ which is tangential to the space of product measures takes the form</p>
+
+\[x\mapsto \left(\int \nabla\mkern-10mu\nabla\cF(\mu)(x)\mu(\mathrm{d} x_1,\dots,\mathrm{d} x_{i-1},\mathrm{d} x_{i+1},\dots,\mathrm{d} x_d)\right)_{i=1}^d.\]
+
+<p>Note that the particle approach does not apply because the Wasserstein gradient of the KL divergence is not defined for discrete measures. We therefore use the stochastic dynamics to circumvent this issue:</p>
+
+\[\mathrm{d} X_t=-\int \nabla_1 W(X_t,y)\mu_t(\mathrm{d} y)\mathrm{d} t+\sqrt{2}\mathrm{d} B_t\]
+
+<p>where $\mu_t=\operatorname{Law}(X_t)$, $\nabla_1$ denotes the gradient taken with respect to the first argument, and</p>
+
+\[W(x,y):=\sum_{i=1}^d V(y_1,\dots,y_{i-1},x_i,y_{i+1},\dots, y_d).\]
+
+<p>The corresponding interacting particle system is given by</p>
+
+\[\mathrm{d} X_t^j=-\frac{1}{N-1}\su\]
+
+<h3 id="birth-death-sampling">Birth-Death Sampling</h3>
+
+<p>Fisher-Rao gradient flow can also be implemented by a stochastic birth–death process, in the same sense that Langevin diffusion implements the Wasserstein gradient flow of KL.</p>
+
+<p>Write</p>
+
+\[\partial_t\mu_t=-\alpha_t\mu_t,
+\qquad
+\int\alpha_t\,d\mu_t=0.\]
+
+<p>We want to construct a birth–death process whose probability distribution satisfies this equation.</p>
+
+<p>For any test function $\varphi$, the desired evolution is</p>
+
+\[\frac{d}{dt}\int\varphi\,d\mu_t
+=-\int\varphi(x)\alpha_t(x)\,\mu_t(dx).\]
+
+<p>We will prove this identity from the birth–death mechanism.</p>
+
+<p>Suppose that at time $t$, the particle population has distribution $\mu_t$.</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>A particle at $x$ has an exponential clock with instantaneous rate $</td>
+      <td>\alpha_t(x)</td>
+      <td>$.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>When its clock rings:</p>
+<ul>
+  <li>If $\alpha_t(x)&gt;0$, it dies and is replaced by a particle sampled from $\mu_t$.</li>
+  <li>If $\alpha_t(x)&lt;0$, it duplicates itself and replaces a randomly selected particle from $\mu_t$.
+Let $m_\varphi=\int\varphi\,d\mu_t$.</li>
+</ul>
+
+<p><strong>Death events.</strong> A particle at $x$ with $\alpha_t(x)&gt;0$ is replaced by $Y\sim\mu_t$. The expected change in $\varphi$ is</p>
+
+\[\EE[\varphi(Y)-\varphi(x)]
+=m_\varphi-\varphi(x).\]
+
+<p>Since the death rate is $\alpha_t(x)$, the total death contribution is</p>
+
+\[\int \alpha_t(x)_+
+\big(m_\varphi-\varphi(x)\big)\,\mu_t(dx).\]
+
+<p><strong>Birth events.</strong> A particle at $x$ with $\alpha_t(x)&lt;0$ replaces another particle $Y\sim\mu_t$. The expected change is</p>
+
+\[\EE[\varphi(x)-\varphi(Y)]
+=\varphi(x)-m_\varphi.\]
+
+<p>The birth rate is $\alpha_t(x)_-=\max{-\alpha_t(x),0}$, so the total birth contribution is</p>
+
+\[\int \alpha_t(x)_-
+\big(\varphi(x)-m_\varphi\big)\,\mu_t(dx).\]
+
+<p>Adding both contributions gives</p>
+
+\[\begin{aligned}
+\frac{d}{dt}\int\varphi\,d\mu_t
+&amp;=-\int\alpha_t(x)
+\big(\varphi(x)-m_\varphi\big)\,\mu_t(dx)\\
+&amp;=-\int\alpha_t(x)\varphi(x)\,\mu_t(dx),
+\end{aligned}\]
+
+<p>where the last equality uses $\int\alpha_t\,d\mu_t=0$.</p>
+
+<p>This is exactly equation (1). Therefore, the limiting birth–death dynamics implement the Fisher–Rao gradient flow.</p>
+
 <h1 id="non-parametric-maximum-likelihood">Non-parametric Maximum Likelihood</h1>
 
 <p>The NPMLE problem can be mathematically reformulated as minimizing an entropic optimal transport cost, which can be approached via gradient flows.</p>
 
+<p>Consider a Gaussian mixture on $\RR^d$ with density given by:</p>
+
+\[G_\rho=\int_{\RR^d}\phi(\cdot-y)\rho(\mathrm{d} y)=\phi * \rho.\]
+
+<p>where $\phi(z)=(2\pi)^{-d/2}\exp(-|z|^2/2)$.</p>
+
+<p>The negative log-likelihood for this problem is defined as:</p>
+
+\[\ell_n(\rho):=-\frac{1}{n}\sum_{i=1}^n \log G_\rho(X_i)=-\frac{1}{n}\sum_{i=1}^n\log \phi*\rho(X_i).\]
+
+<p>The non-parametric maximum likelihood estimator (NPMLE) is defined as any minimizer of $\ell_n$:</p>
+
+\[\hat\rho=\arg\min_{\rho\in \cP(\RR^d)}\ell_n(\rho).\]
+
+<h3 id="entropic-ot-connection">Entropic OT Connection</h3>
+
+<p>KL barycenter problem</p>
+
+<p>Writing $\mu_n$ for the empirical measure $\frac{1}{n}\sum_{i=1}^n\delta_{X_i}$, it turns out that the NPMLE satisfies</p>
+
+\[\hat\rho=\arg\min_{\rho\in\cP(\RR^d)}S_{2\sigma^2}(\mu_n,\rho),\]
+
+<p>where $S_{2\sigma^2}(\cdot,\cdot)$ is the entropic optimal transport cost with regularization parameter $\epsilon=2\sigma^2$.</p>
+
+<p>The reason that this could happen is similar to Moreau envelop.</p>
+
+<h3 id="algorithms-based-on-wasserstein-gradient-flow">Algorithms Based on Wasserstein Gradient Flow</h3>
+
 <h1 id="mean-field-neural-networks">Mean-Field Neural Networks</h1>
 
-<p>Standard gradient descent for two-layer neural networks operates in a highly non-convex parameter space, making it notoriously difficult to mathematically prove why or how neural networks actually converge to good solutions during training.</p>
+<p><strong>The key idea is to interpret the training of two-layer neural networks as a Wasserstein gradient flow over probability distributions on neuron parameters.</strong></p>
 
-<p>By lifting the optimization problem from the finite parameters of the network to a probability distribution over the parameters (the “mean-field” regime), the loss landscape becomes much better behaved.</p>
+<p>A two-layer neural network can be represented as</p>
+
+\[f_\mu(x)=\int \rho(x;\omega)\,\mu(\mathrm{d}\omega),\]
+
+<p>where \(\mu\) is a probability distribution over neuron parameters. A finite-width network corresponds to the empirical measure</p>
+
+\[\mu=\frac{1}{m}\sum_{j=1}^m\delta_{\omega_j}.\]
+
+<p>The squared loss is convex in \(\mu\) under linear interpolation of measures, even though it is generally nonconvex in the neuron parameters.</p>
+
+<p>Ordinary Euclidean gradient flow of the neuron parameters induces the Wasserstein gradient flow of the loss functional, up to a time rescaling by the network width $m$. Thus, neural network training can be understood as an interacting particle system, where each neuron is a particle.</p>
+
+<p>Suppose $\mathcal F$ is any sufficiently differentiable functional on probability measures, and define</p>
+
+\[F_m(\omega_1,\ldots,\omega_m)
+=
+\mathcal F\left(\frac1m\sum_{j=1}^m\delta_{\omega_j}\right).\]
+
+<p>The chain rule gives</p>
+
+\[\nabla_{\omega_j}F_m
+=
+\frac1m
+\nabla_\omega\frac{\delta\mathcal F}{\delta\mu}(\omega_j).\]
+
+<p>This identity immediately establishes the correspondence between Euclidean gradient flow of $F_m$ and Wasserstein gradient flow of $\mathcal F$ restricted to equally weighted empirical measures.</p>
+
+<p>As \(m\to\infty\), the empirical distribution of neuron parameters can converge to a deterministic measure-valued gradient flow. This provides a framework for analyzing neural network training without fixing the number of neurons. Although the loss is convex under linear interpolation of measures, it is generally <strong>not Wasserstein geodesically convex</strong>, so standard geodesic-convexity arguments do not apply. Nevertheless, under suitable assumptions on initialization and the model, global convergence results can be established using the mean-field formulation.</p>
 
 <h1 id="transformers">Transformers</h1>
 
-<p>Unnormalized self-attention on a sphere is exactly a WGF that minimizes interaction energy.</p>
+<p>The key idea is to interpret self-attention as an interacting particle system and use gradient-flow theory to study token clustering.</p>
+
+<ol>
+  <li>
+    <p><strong>Self-attention as particle dynamics.</strong> In a simplified continuous-depth transformer, each token is a particle whose velocity depends on the empirical distribution of all tokens. This yields a mean-field dynamical system.</p>
+  </li>
+  <li>
+    <p><strong>Gradient-flow structure.</strong> For simplified self-attention with \(Q=K=V=I\), unnormalized attention is the Wasserstein gradient ascent of the interaction energy</p>
+
+\[\mathcal E(\mu)=\frac12\iint e^{\langle x,y\rangle}\,\mathrm{d}\mu(x)\mathrm{d}\mu(y).\]
+
+    <p>Normalized (softmax) attention is not generally a gradient flow under the standard Wasserstein metric, but it is a <strong>preconditioned gradient ascent of the same energy</strong>, or equivalently a gradient flow under a modified Riemannian metric. The modified metric offers a convenient interpretation, but introduces little additional mathematical substance.</p>
+  </li>
+  <li>
+    <p><strong>Token clustering.</strong> When tokens are constrained to the unit sphere, the interaction energy is maximized by Dirac measures, corresponding to complete token alignment. The gradient-flow structure provides a Lyapunov function and allows the use of dynamical-systems tools to establish convergence to clustered configurations under suitable assumptions.</p>
+  </li>
+</ol>
+
 
             </article>
           

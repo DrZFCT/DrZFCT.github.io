@@ -6,6 +6,7 @@
      
     <head>
         <meta charset="utf-8">
+        <meta name="color-scheme" content="light dark">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>Shapley Value</title>
         <meta name="viewport" content="width=device-width">
@@ -49,6 +50,54 @@
           
             <article class="post-content">
             <p>Economical Ideas.</p>
+
+<h1 id="example">Example</h1>
+
+<p>Suppose Alice and Bob are selling cookies.</p>
+
+<p>Neither works 0, Alice works 20, Bob works 30, Alice and Bob 100.</p>
+
+\[\begin{align*}
+    &amp;\phi_{\text{Alice}}=\frac{1}{2}(20-0)+\frac{1}{2}(100-30)=45\\
+    &amp;\phi_{\text{Bob}}=\frac{1}{2}(30-0)+\frac{1}{2}(100-20)=55
+\end{align*}\]
+
+<p>How to generalize?</p>
+
+<p>Suppose we have $d$ features $x_1,x_2,\dots,x_d$ and a value function $v(S)\in\RR$.</p>
+
+<p>Given a permutation $\pi$ of thesse $d$ features, we define Shapley value $\phi_i$ for feature $i$ as follows:</p>
+
+\[\phi_i=\sum_{S\subset N\setminus\{i\}}\frac{|S|!(d-|S|-1)!}{d!}[v(S\cup\{i\})-v(S)].\]
+
+<p>Claim:</p>
+
+\[\sum_{i=1}^d\phi_i=v(N)-v(\emptyset)\]
+
+<p>Now we need to choose $v(S)\in\RR$.</p>
+
+<ul>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td>conditional Shapley value: $v(S)=\EE[f(X)</td>
+          <td>X_S=x_s]$</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td>interventional Shapley: $v(S)=\EE[f(X)</td>
+          <td>\operatorname{do}(X_S=x_s)]$</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+</ul>
 
 
             </article>

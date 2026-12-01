@@ -6,6 +6,7 @@
      
     <head>
         <meta charset="utf-8">
+        <meta name="color-scheme" content="light dark">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>Wasserstein Geometry</title>
         <meta name="viewport" content="width=device-width">
@@ -71,7 +72,7 @@ Although it looks like a Riemannian geometry, $\cP_2(\RR^d)$ is not a smooth man
 
 <p>A function $f:\cM\to\RR$ is called $\alpha$-geodesic convex if</p>
 
-<p>first-order condition</p>
+<p>Equivalently, we have the first-order condition</p>
 
 \[f(y)\geq f(x)+\left\langle \nabla f(x),\log_x(y)\right\rangle_x+\frac{\alpha}{2}\mathrm{d}^2(y,x)\quad\forall x,y\in\cM\]
 
@@ -85,7 +86,7 @@ Although it looks like a Riemannian geometry, $\cP_2(\RR^d)$ is not a smooth man
 
 <p>Let $\mu\in\cP_{2,\rm ac}$. Define the tangent space to $\cP_{2,\rm ac}(\RR^d)$ at $\mu$ to be</p>
 
-\[T_\mu \cP_{2,\rm ac}(\RR^d):=\overline{\{\nabla\psi|\psi:\RR^d\to\RR \text{ compactly supported, smooth}\}}^{L^2(\mu)}.\]
+\[T_\mu \cP_{2,\rm ac}(\RR^d):=\overline{\{\nabla\psi|\psi\in C_c^\infty(\RR^d)\}}^{L^2(\mu)}.\]
 
 <p>We endow $T_\mu \cP_{2,\rm ac}(\RR^d)$ with the $L^2(\mu)$ inner product.</p>
 
@@ -135,7 +136,7 @@ Removing the gradient gives the Hamilton-Jacobi equation $\partial_t \phi + \fra
 
 <p>where $\nabla$ on the right-hand side denotes the usual Euclidean gradient.</p>
 
-<p>second-order rule</p>
+<p>The Hessian evaluated on tangent vectors $\Phi,\Psi$ is given by</p>
 
 \[\text{Hess}_{W_2} \mathcal{F}(\mu)[\Phi, \Psi] =  \left\langle \Phi, \nabla^2 \left( \frac{\delta \mathcal{F}}{\delta \mu} \right) \Psi \right\rangle_\mu + \iint\frac{\delta^2 \mathcal{F}}{\delta \mu(x) \delta \mu(y)} \nabla \cdot (\mu \Phi)(x) \nabla \cdot (\mu \Psi)(y) \mathrm{d}x \mathrm{d}y\]
 
@@ -183,7 +184,8 @@ The tangent space at $\mu\in{\rm BW}(\RR^d)$ is</p>
 <h1 id="gaussian-mixtures-wasserstein-over-bures-wasserstein">Gaussian Mixtures: Wasserstein over Bures-Wasserstein</h1>
 
 <p>Gaussian mixture are typically introduced as distributions of the form $\sum_{k=1}^K w_k\cN(m_k,\Sigma_k)$ for mixing weights $w_k\geq 0,\sum_{k=1}^K w_k=1$.
-But we can define a Gaussian mixture more broadly as a measure of the form $\int \cN(m,\Sigma)\nu(\mathrm{d}m,\mathrm{d}\Sigma)$. This leads to a natural interpretation</p>
+But we can define a Gaussian mixture more broadly as a measure of the form $\int \cN(m,\Sigma)\nu(\mathrm{d}m,\mathrm{d}\Sigma)$. 
+This leads to a natural interpretation: <em>a mixing measure for a Gaussian mixture is simply a probability measure over the Bures-Wasserstein space.</em></p>
 
 <p>Given $\nu\in\cP_2({\rm BW}(\RR^d))$, let $G_\nu$ denotes the corresponding Gaussian mixture $G_\nu=\int \cN(m,\Sigma)\nu(\mathrm{d}m,\mathrm{d}\Sigma)$.
 Let $\cF$ be a functional over $\cP_2(\RR^d)$, and let $\cG$ be the corresponding functional over $\cP_2({\rm BW}(\RR^d))$ given by $\nu\mapsto \cF(G_\nu)$. The first variation of $\cG$ can be computed as</p>
@@ -194,7 +196,7 @@ Let $\cF$ be a functional over $\cP_2(\RR^d)$, and let $\cG$ be the correspondin
 
 \[\delta\cG(\nu):\mu\in {\rm BW}(\RR^d)\mapsto \int \delta\cF(G_\nu)\mathrm{d}\mu\]
 
-<p>The Wasserstein gradient of $\cG(\nu)$ at  is the Riemannian gradient of $\delta\cG(\nu)$ evaluated at $(m,\Sigma)$, in other words, the Bures-Wasserstein gradient of $\delta\cG(\nu)$ at $\mu=\cN(m,\Sigma)$. 
+<p>The Wasserstein gradient of $\cG(\nu)$ at  is the Riemannian gradient of $\delta\cG(\nu)$ evaluated at $(m,\Sigma)$, i.e., the Bures-Wasserstein gradient of $\delta\cG(\nu)$ at $\mu=\cN(m,\Sigma)$. 
 Using the formulas from the previous section,
 the Wasserstein gradient flow of $\cG$ is the curve $(\nu_t)_{t\geq 0}$ described as follows: $\nu_t=\text{Law}(m_t,\Sigma_t)$, where the random variables $m_t$ and $\Sigma_t$ are described by</p>
 
@@ -207,7 +209,11 @@ the Wasserstein gradient flow of $\cG$ is the curve $(\nu_t)_{t\geq 0}$ describe
 
 <h1 id="fisher-rao-geometry">Fisher-Rao Geometry</h1>
 
-<p>Hellinger distance</p>
+\[\d_{\rm FR}(\mu_0,\mu_1):=\int (\sqrt{\mu_0}-\sqrt{\mu_1})^2\]
+
+<p>When $\mu_0,\mu_1$ are probability measures, then this coincides with the Hellinger distance.</p>
+
+<p>Geometrically, $\mu\mapsto\sqrt{\mu}$ be an isometry into the Hilbert space $L^2(\RR^d)$.</p>
 
 <p>reaction equation</p>
 
@@ -217,11 +223,25 @@ the Wasserstein gradient flow of $\cG$ is the curve $(\nu_t)_{t\geq 0}$ describe
 
 \[\frac{1}{4}\int \alpha^2\mathrm{d}\mu.\]
 
+<ul>
+  <li>unbalanced Fisher-Rao</li>
+  <li>Fisher Rao</li>
+</ul>
+
 <h1 id="wasserstein-fisher-rao-geometry">Wasserstein-Fisher-Rao Geometry</h1>
 
-\[\partial_t\mu_t+{\rm div}(\mu_t v_t)=\alpha_t\mu_t\]
+<p>We now combine both the Wasserstein and Fisher-Rao geometries into a hybrid geometry that incorporates both mass transport and creation/destruction.
+The idea is to simply consider the continuity equation with reaction</p>
+
+\[\partial_t\mu_t+{\rm div}(\mu_t v_t)=\alpha_t\mu_t.\]
 
 \[T_\mu \cM_{+}(\RR^d):=\overline{\{(\psi,\nabla\psi)|\psi:\RR^d\to\RR \text{ compactly supported, smooth}\}}^{L^2(\mu)}.\]
+
+<p>The key point is that the pair $(\alpha,v)$ is not uniquely determined by the evolution of measures, and minimizing its norm amounts to projecting onto the orthogonal complement of all pairs that produce zero evolution. This orthogonal complement is precisely the closure of</p>
+
+\[\{(\psi,\nabla\psi):\psi\in C_c^\infty(\mathbb R^d)\}.\]
+
+<p>There are two ways to understand this: through a Lagrange multiplier argument, which explains why the same function $\psi$ appears in both components, and through Hilbert space orthogonal projection, which gives a rigorous proof even for singular measures.</p>
 
             </article>
           
